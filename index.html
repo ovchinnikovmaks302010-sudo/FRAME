@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FRAME — вечер кино</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="FRAME"><span class="brand-mark">F</span><span>FRAME</span></a>
+    <div class="nav-label">МЕНЮ</div>
+    <nav>
+      <button class="nav-link active" data-page="home"><span>⌂</span> Главная</button>
+      <button class="nav-link" data-page="collection"><span>▣</span> Моя коллекция</button>
+      <button class="nav-link" data-page="history"><span>◷</span> Кинодневник</button>
+      <button class="nav-link" data-page="awards"><span>✦</span> Кинонаграды</button>
+      <button class="nav-link" data-page="reminders"><span>◷</span> Напоминания</button>
+      <button class="nav-link" data-page="guide"><span>✧</span> FRAME GUIDE</button>
+    </nav>
+    <div class="family-card" title="Управление профилями">
+      <div class="family-icon">F</div>
+      <div><strong>Мой профиль</strong><small>Личный профиль</small></div>
+      <span class="online-dot"></span>
+    </div>
+    <div class="sidebar-note">Хорошее кино начинается<br>с хорошего вечера.</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb">FRAME <span>/</span> <b id="pageName">Главная</b></div>
+      <div class="profile" title="Управление профилями"><div class="avatar">F</div><span>Мой профиль</span></div>
+    </header>
+
+    <section class="page active-page" id="homePage">
+      <section class="hero">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="eyebrow-line"></span> ВРЕМЯ ДЛЯ КИНО</div>
+          <h1>Меньше поисков.<br><em>Больше кино.</em></h1>
+          <p>Подберём фильм под ваше настроение.<br>Остаётся только устроиться поудобнее.</p>
+          <button class="primary-btn" id="pickButton">✦ Выбрать фильм на сегодня <span>→</span></button>
+        </div>
+        <div class="hero-caption">YOUR NEXT MOVIE NIGHT</div>
+      </section>
+
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow muted">КИНОТЕКА TMDB</div>
+          <h2>Открывайте новое</h2>
+        </div>
+        <button class="text-btn" id="showAllButton">Моя коллекция <span>→</span></button>
+      </div>
+
+      <div class="catalog-tools">
+        <input id="searchInput" type="search" placeholder="Название фильма..." autocomplete="off">
+        <button class="primary-btn" id="searchButton">Найти</button>
+        <button class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filtersPanel">
+          <span>☷</span> Фильтры
+        </button>
+      </div>
+
+      <section class="filters-panel hidden" id="filtersPanel" aria-label="Фильтры фильмов">
+        <div class="filters-heading">
+          <div>
+            <h3>Настроить подбор</h3>
+            <p>Выберите параметры, чтобы найти подходящий фильм.</p>
+          </div>
+        </div>
+
+        <div class="filters-grid">
+          <label class="filter-field">
+            <span>Жанр</span>
+            <select id="filterGenre">
+              <option value="">Все жанры</option>
+              <option value="28">Боевик</option>
+              <option value="12">Приключения</option>
+              <option value="16">Мультфильм</option>
+              <option value="35">Комедия</option>
+              <option value="80">Криминал</option>
+              <option value="99">Документальный</option>
+              <option value="18">Драма</option>
+              <option value="10751">Для всей семьи</option>
+              <option value="14">Фэнтези</option>
+              <option value="36">История</option>
+              <option value="27">Ужасы</option>
+              <option value="10402">Музыка</option>
+              <option value="9648">Детектив</option>
+              <option value="10749">Мелодрама</option>
+              <option value="878">Фантастика</option>
+              <option value="53">Триллер</option>
+              <option value="10752">Военный</option>
+              <option value="37">Вестерн</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <span>Год выпуска</span>
+            <input id="filterYear" type="number" min="1870" max="2030" placeholder="Например, 2020">
+          </label>
+
+          <label class="filter-field">
+            <span>Минимальный рейтинг</span>
+            <select id="filterRating">
+              <option value="">Любой рейтинг</option>
+              <option value="5">От 5.0</option>
+              <option value="6">От 6.0</option>
+              <option value="7">От 7.0</option>
+              <option value="8">От 8.0</option>
+              <option value="9">От 9.0</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <span>Продолжительность</span>
+            <select id="filterRuntime">
+              <option value="any">Любая</option>
+              <option value="short">До 90 минут</option>
+              <option value="medium">90–120 минут</option>
+              <option value="long">Более 120 минут</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <span>Настроение</span>
+            <select id="filterMood">
+              <option value="">Любое настроение</option>
+              <option value="cheerful">Весёлое</option>
+              <option value="exciting">Захватывающее</option>
+              <option value="thoughtful">Серьёзное и глубокое</option>
+              <option value="romantic">Романтическое</option>
+              <option value="mysterious">Загадочное</option>
+              <option value="relaxing">Лёгкое и спокойное</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <span>Возрастной рейтинг</span>
+            <select id="filterAge">
+              <option value="">Любой</option>
+              <option value="0+">0+</option>
+              <option value="6+">6+</option>
+              <option value="12+">12+</option>
+              <option value="16+">16+</option>
+              <option value="18+">18+</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="filters-actions">
+          <button class="primary-btn" id="applyFilters">Показать фильмы</button>
+          <button class="reset-filters-btn" id="resetFilters">Сбросить</button>
+        </div>
+      </section>
+
+      <div class="catalog-status" id="catalogStatus">Загружаем фильмы...</div>
+      <div class="movie-grid" id="movieGrid"></div>
+
+      <div class="load-more-wrap">
+        <button class="secondary-btn" id="loadMoreButton">Загрузить ещё</button>
+      </div>
+
+      <section class="stats-row">
+        <div class="stat">
+          <span class="stat-icon">▣</span>
+          <div><strong id="watchedCount">0</strong><small>В вашей коллекции</small></div>
+        </div>
+        <div class="stat">
+          <span class="stat-icon">✦</span>
+          <div><strong>FRAME</strong><small>Ваш личный киногид</small></div>
+        </div>
+        <div class="stat-message">Каждый вечер — новая история.</div>
+      </section>
+
+      <div class="tmdb-credit">
+        Данные о фильмах предоставлены TMDB.
+        FRAME использует TMDB API, но не одобрен и не сертифицирован TMDB.<br>This product uses the TMDB API but is not endorsed or certified by TMDB.
+      </div>
+    </section>
+
+    <section class="page" id="collectionPage">
+      <div class="page-intro">
+        <div class="eyebrow muted">ВАША ПОДБОРКА</div>
+        <h1>Моя коллекция</h1>
+        <p>Фильмы, которые вы сохранили на потом.</p>
+      </div>
+      <div class="movie-grid" id="collectionGrid"></div>
+      <div class="empty-state hidden" id="collectionEmpty">
+        <span>▣</span>
+        <h3>Здесь пока пусто</h3>
+        <p>Откройте фильм и добавьте его в коллекцию.</p>
+      </div>
+    </section>
+
+    <section class="page" id="historyPage">
+      <div class="page-intro">
+        <div class="eyebrow muted">ВАШИ КИНОВЕЧЕРА</div>
+        <h1>Кинодневник</h1>
+        <p>Все просмотренные фильмы, личные оценки и заметки — в одном месте.</p>
+      </div>
+      <div class="diary-summary">
+        <div class="diary-summary-icon">◷</div>
+        <div><strong id="diaryCount">0</strong><span>Фильмов просмотрено</span></div>
+      </div>
+      <div class="movie-grid" id="diaryGrid"></div>
+      <div class="empty-state" id="diaryEmpty">
+        <span>◷</span>
+        <h3>Кинодневник пока пуст</h3>
+        <p>Откройте любой фильм и нажмите «Отметить просмотренным».</p>
+      </div>
+    </section>
+
+    <section class="page" id="awardsPage">
+      <div class="page-intro">
+        <div class="eyebrow muted">ВАШИ ДОСТИЖЕНИЯ</div>
+        <h1>Кинонаграды</h1>
+        <p>Небольшие достижения за ваши кинопросмотры. Награды открываются автоматически.</p>
+      </div>
+      <div class="awards-overview">
+        <div><strong id="earnedAwardsCount">0</strong><span>Получено наград</span></div>
+        <div><strong id="totalAwardsCount">0</strong><span>Всего достижений</span></div>
+        <div><strong id="awardsProgress">0%</strong><span>Прогресс</span></div>
+      </div>
+      <div class="awards-grid" id="awardsGrid"></div>
+    </section>
+
+    <section class="page" id="remindersPage">
+      <div class="page-intro">
+        <div class="eyebrow muted">НЕ ПРОПУСТИТЕ КИНОВЕЧЕР</div>
+        <h1>Напоминания</h1>
+        <p>Запланируйте время для фильма. Напоминания работают, пока FRAME открыт в браузере.</p>
+      </div>
+      <div class="reminders-layout">
+        <section class="profile-settings-card reminder-form-card">
+          <h2>Новое напоминание</h2>
+          <label class="profile-field"><span>Название</span><input id="reminderTitle" type="text" maxlength="70" placeholder="Например, вечер кино"></label>
+          <label class="profile-field"><span>Дата и время</span><input id="reminderDate" type="datetime-local"></label>
+          <label class="profile-field"><span>Повтор</span><select id="reminderRepeat" class="profile-setting-select"><option value="none">Не повторять</option><option value="daily">Каждый день</option><option value="weekly">Каждую неделю</option></select></label>
+          <button class="primary-btn" id="saveReminderButton">＋ Создать напоминание</button>
+          <p class="profile-data-hint">Чтобы получать всплывающие уведомления, разрешите их в настройках профиля. При закрытой вкладке напоминания не сработают.</p>
+        </section>
+        <section class="profile-settings-card">
+          <h2>Запланировано</h2>
+          <div id="remindersList" class="reminders-list"></div>
+          <div class="empty-state" id="remindersEmpty"><span>◷</span><h3>Пока нет напоминаний</h3><p>Создайте первое напоминание о кино-вечере.</p></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="page" id="guidePage">
+      <div class="page-intro">
+        <div class="eyebrow muted">ВАШ ПОМОЩНИК ПО FRAME</div>
+        <h1>FRAME GUIDE</h1>
+        <p>Помощь по функциям сервиса и идеи для следующего кино-вечера.</p>
+      </div>
+
+      <section class="profile-settings-card ai-chat-card">
+        <div class="ai-chat-heading">
+          <div>
+            <strong>FRAME GUIDE</strong>
+            <small>Интерактивный гид по сервису</small>
+          </div>
+          <button class="secondary-btn" id="clearAiChatButton">Очистить чат</button>
+        </div>
+
+        <div class="ai-chat-messages" id="aiChatMessages" aria-live="polite"></div>
+
+        <div class="guide-suggestions" id="guideSuggestions">
+          <div class="guide-suggestions-heading">
+            <strong>С чего начнём?</strong>
+            <p>Выберите готовый вопрос — GUIDE сразу подскажет, что делать.</p>
+          </div>
+
+          <div class="guide-question-group">
+            <div class="guide-question-label">ВОПРОСЫ О FRAME</div>
+            <div class="guide-question-list">
+              <button type="button" class="secondary-btn guide-question" data-guide-question="Как добавить фильм в коллекцию?">Как добавить фильм в коллекцию?</button>
+              <button type="button" class="secondary-btn guide-question" data-guide-question="Как работает кинодневник?">Как работает кинодневник?</button>
+              <button type="button" class="secondary-btn guide-question" data-guide-question="Как создать второй профиль?">Как создать второй профиль?</button>
+              <button type="button" class="secondary-btn guide-question" data-guide-question="Как получить кинонаграды?">Как получить кинонаграды?</button>
+              <button type="button" class="secondary-btn guide-question" data-guide-question="Как настроить напоминания?">Как настроить напоминания?</button>
+              <button type="button" class="secondary-btn guide-question" data-guide-question="Как сохранить резервную копию?">Как сохранить резервную копию?</button>
+              <button type="button" class="secondary-btn guide-question" data-guide-question="Как изменить тему оформления?">Как изменить тему оформления?</button>
+              <button type="button" class="secondary-btn guide-question" data-guide-question="Как пользоваться фильтрами?">Как пользоваться фильтрами?</button>
+            </div>
+          </div>
+
+          <div class="guide-question-group">
+            <div class="guide-question-label">ПОМОЩЬ С ВЫБОРОМ ФИЛЬМА</div>
+            <div class="guide-question-list">
+              <button type="button" class="secondary-btn guide-question" data-guide-question="Посоветуй фильм на вечер">Посоветуй фильм на вечер</button>
+              <button type="button" class="secondary-btn guide-question" data-guide-question="Хочу хорошую комедию">Хочу хорошую комедию</button>
+              <button type="button" class="secondary-btn guide-question" data-guide-question="Посоветуй детектив">Посоветуй детектив</button>
+              <button type="button" class="secondary-btn guide-question" data-guide-question="Хочу что-нибудь необычное">Хочу что-нибудь необычное</button>
+              <button type="button" class="secondary-btn guide-question" data-guide-question="Не могу определиться с фильмом">Не могу определиться с фильмом</button>
+            </div>
+          </div>
+        </div>
+
+        <form class="ai-chat-form" id="aiChatForm">
+          <input id="aiChatInput" type="text" maxlength="1000" placeholder="Напишите свой вопрос..." autocomplete="off" required>
+          <button class="primary-btn" id="aiChatSendButton" type="submit">Отправить</button>
+        </form>
+
+        <p class="profile-data-hint" id="aiChatStatus">Ответы формируются встроенным справочником FRAME GUIDE. История чата хранится отдельно для каждого профиля.</p>
+      </section>
+    </section>
+
+    <section class="page" id="profilePage">
+      <div class="profile-page-heading">
+        <div>
+          <div class="eyebrow muted">ЛИЧНОЕ ПРОСТРАНСТВО</div>
+          <h1>Профиль</h1>
+          <p>Управляйте своим профилем и настройками FRAME.</p>
+        </div>
+        <button class="secondary-btn" id="profileBackButton">← Вернуться</button>
+      </div>
+
+      <div class="profile-page-grid">
+        <section class="profile-settings-card">
+          <div class="profile-settings-identity">
+            <div class="profile-large-avatar" id="profileLargeAvatar" aria-label="Стандартная аватарка FRAME"></div>
+            <div><h2 id="profileDisplayName">Мой профиль</h2><p>Ваш профиль FRAME</p></div>
+          </div>
+          <div class="profile-editor profile-page-editor">
+            <h3>Основная информация</h3>
+            <label class="profile-field">
+              <span>Ваше имя</span>
+              <input id="profileNameInput" type="text" maxlength="24" placeholder="Как к вам обращаться?">
+            </label>
+            <p class="profile-avatar-note">У всех профилей единая стандартная аватарка FRAME. Позже можно будет добавить собственное фото.</p>
+            <div class="profile-editor-actions">
+              <button class="primary-btn" id="saveProfileButton">Сохранить изменения</button>
+              <button class="secondary-btn" id="deleteProfileButton">Удалить профиль</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="profile-settings-card profile-management-card">
+          <div class="eyebrow muted">НА ЭТОМ УСТРОЙСТВЕ</div>
+          <h2>Профили</h2>
+          <p class="profile-card-description">У каждого профиля свои коллекция и кинодневник.</p>
+          <div id="profileList" class="profile-list"></div>
+          <button class="secondary-btn create-profile-btn" id="createProfileButton">＋ Добавить профиль</button>
+        </section>
+      </div>
+
+      <div class="profile-settings-card profile-preferences-card">
+        <div class="eyebrow muted">НАСТРОЙКИ</div>
+        <h2>Настройки FRAME</h2>
+        <p>Эти параметры сохраняются отдельно для каждого профиля на этом устройстве.</p>
+        <div class="profile-setting-row"><div><strong>Тема оформления</strong><small>Изменяет цветовую схему FRAME</small></div><select id="profileThemeSelect" class="profile-setting-select"><option value="dark">Тёмная</option><option value="light">Светлая</option><option value="violet">Фиолетовая</option></select></div>
+        <div class="profile-setting-row"><div><strong>Анимации интерфейса</strong><small>Плавные переходы и эффекты</small></div><label class="profile-switch"><input id="profileAnimationsToggle" type="checkbox"><span></span></label></div>
+        <div class="profile-setting-row"><div><strong>Уведомления</strong><small id="notificationStatus">Разрешение браузера не запрошено</small></div><button type="button" class="secondary-btn" id="enableNotificationsButton">Включить</button></div>
+        <div class="profile-data-tools"><div><strong>Данные профиля</strong><small>Сохраните резервную копию или восстановите её из файла.</small></div><div class="profile-editor-actions"><button type="button" class="secondary-btn" id="exportProfileButton">Экспортировать</button><button type="button" class="secondary-btn" id="importProfileButton">Импортировать</button><input id="importProfileInput" type="file" accept="application/json,.json" hidden></div><p class="profile-data-hint">Экспорт включает имя профиля, коллекцию, кинодневник и настройки. Файл хранится у вас.</p></div>
+        <div class="profile-setting-row"><span>Коллекция</span><strong id="profileCollectionCount">0 фильмов</strong></div><div class="profile-setting-row"><span>Кинодневник</span><strong id="profileDiaryCount">0 записей</strong></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="movieModal" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel">
+      <button class="close-btn" id="closeModal" aria-label="Закрыть">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
