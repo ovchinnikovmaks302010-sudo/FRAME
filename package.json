@@ -1,12 +1,17 @@
 {
   "name": "frame",
   "version": "1.0.0",
-  "description": "",
-  "main": "app.js",
+  "description": "FRAME — your personal movie discovery platform",
+  "main": "server/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server/server.js"
   },
-  "keywords": [],
+  "keywords": [
+    "frame",
+    "movies",
+    "cinema",
+    "recommendations"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
