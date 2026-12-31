@@ -1,12 +1,16 @@
 
 const express = require("express");
-require("dotenv").config();
 const path = require("path");
+const dotenv = require("dotenv");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 const PROJECT_ROOT = path.join(__dirname, "..");
+
+dotenv.config({
+  path: path.join(PROJECT_ROOT, ".env")
+});
 
 app.use(express.json());
 
@@ -15,11 +19,12 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(PROJECT_ROOT, "index.html"));
 });
 
-// CSS и JS
+// CSS
 app.get("/style.css", (req, res) => {
   res.sendFile(path.join(PROJECT_ROOT, "style.css"));
 });
 
+// JavaScript
 app.get("/app.js", (req, res) => {
   res.sendFile(path.join(PROJECT_ROOT, "app.js"));
 });
@@ -130,9 +135,6 @@ const ageRatings = {
 
 // Каталог фильмов с фильтрами
 app.get("/api/movies", async (req, res) => {
-  console.log("MOVIES ROUTE REACHED");
-  console.log("GENRE FROM REQUEST:", req.query.genre);
-
   try {
     const page = Math.min(
       500,
@@ -221,8 +223,6 @@ app.get("/api/movies", async (req, res) => {
       params["certification.lte"] = ageRatings[ageRating];
     }
 
-    console.log("PARAMS SENT TO TMDB:", params);
-
     const movies = await tmdbRequest(
       "discover/movie",
       params
@@ -279,7 +279,6 @@ app.get("/api/random-movies", async (req, res) => {
       Math.max(1, Number(req.query.count) || 3)
     );
 
-    // ID фильмов, которые нельзя предлагать
     const excludedIds = new Set(
       String(req.query.exclude || "")
         .split(",")
@@ -364,98 +363,7 @@ app.get("/api/random-movies", async (req, res) => {
   }
 });
 
-
-
-// Мини-ИИ FRAME на базе DeepSeek
-app.post("/api/ai-chat", async (req, res) => {
-  try {
-    const apiKey = process.env.DEEPSEEK_API_KEY;
-
-    if (!apiKey) {
-      return res.status(503).json({
-        error: "DeepSeek пока не подключён. Проверьте DEEPSEEK_API_KEY в .env."
-      });
-    }
-
-    const rawMessages = Array.isArray(req.body?.messages)
-      ? req.body.messages
-      : [];
-
-    const messages = rawMessages
-      .filter(message =>
-        message &&
-        ["user", "assistant"].includes(message.role) &&
-        typeof message.content === "string"
-      )
-      .slice(-12)
-      .map(message => ({
-        role: message.role,
-        content: message.content.slice(0, 1000)
-      }));
-
-    if (
-      !messages.length ||
-      messages[messages.length - 1].role !== "user"
-    ) {
-      return res.status(400).json({
-        error: "Напишите сообщение для FRAME."
-      });
-    }
-
-    const response = await fetch(
-      "https://api.deepseek.com/chat/completions",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${apiKey}`
-        },
-        body: JSON.stringify({
-          model: process.env.DEEPSEEK_MODEL || "deepseek-flash",
-          messages: [
-            {
-              role: "system",
-              content: "Ты — FRAME AI, дружелюбный помощник по кино. Помогай выбирать фильмы, обсуждать сюжеты, жанры, актёров и режиссёров. Уточняй предпочтения, если это нужно. Не выдумывай факты о фильмах. По просьбе избегай спойлеров. Отвечай по-русски, ясно и компактно."
-            },
-            ...messages
-          ],
-          max_tokens: 800,
-          stream: false
-        })
-      }
-    );
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      console.error(
-        "DeepSeek API error:",
-        data?.error?.message || response.status
-      );
-
-      return res.status(502).json({
-        error: "DeepSeek не смог ответить. Проверьте API-ключ и настройки."
-      });
-    }
-
-    const reply = data?.choices?.[0]?.message?.content;
-
-    if (typeof reply !== "string" || !reply.trim()) {
-      return res.status(502).json({
-        error: "DeepSeek вернул пустой ответ. Попробуйте ещё раз."
-      });
-    }
-
-    res.json({
-      reply: reply.trim()
-    });
-
-  } catch (error) {
-    console.error("FRAME DeepSeek error:", error.message);
-
-    res.status(500).json({
-      error: "Не удалось связаться с DeepSeek. Проверьте интернет."
-    });
-  }
+// Запуск сервера
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`FRAME server is running on port ${PORT}`);
 });
-
